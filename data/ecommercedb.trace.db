@@ -1,0 +1,8 @@
+2026-12-04 18:33:46.317161-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "BOLETAS" no encontrada
+Table "BOLETAS" not found; SQL statement:
+SELECT COALESCE(MAX(id), 0) FROM boletas [42102-252]
+2026-12-04 18:33:46.322148-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "DETALLE_BOLETAS" no encontrada
+Table "DETALLE_BOLETAS" not found; SQL statement:
+SELECT COALESCE(MAX(id), 0) FROM detalle_boletas [42102-252]

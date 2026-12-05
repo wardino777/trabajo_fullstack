@@ -59,7 +59,9 @@ describe("Suite de Pruebas Unitarias - Frontend E-commerce (Duoc UC)", () => {
 
 
 
-    it("5. Debe retornar un objeto válido si se busca el producto con ID '1'", () => {
+it("5. Debe retornar un objeto válido si se busca el producto con ID '1'", () => {
+
+      agregarProductoAdmin({ id: '1', name: 'Manzana Test', price: '$1.200', category: 'Frutas' });
 
       const producto = obtenerProductoPorId('1');
 
@@ -257,14 +259,16 @@ describe("Suite de Pruebas Unitarias - Frontend E-commerce (Duoc UC)", () => {
 
 
 
-    it("18. Debe remover un producto del arreglo principal usando su ID", () => {
+it("18. Debe remover un producto del arreglo principal usando su ID", () => {
 
-      eliminarProductoAdmin("1");
+      agregarProductoAdmin({ id: "temp-del", name: "Producto Borrar", price: "$1.000", category: "Frutas" });
+
+      eliminarProductoAdmin("temp-del");
 
       const baseDespuesDeBorrar = obtenerProductos();
 
-      const buscado = baseDespuesDeBorrar.find((p: any) => p.id === "1");
-
+      const buscado = baseDespuesDeBorrar.find((p: any) => p.id === "temp-del");
+      
       expect(buscado).toBeUndefined();
 
     });
